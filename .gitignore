@@ -34,3 +34,6 @@ Thumbs.db
 
 # Environment variables
 .env
+
+# Static export for GitHub Pages
+_site/

@@ -5,9 +5,8 @@
   $(window).on('load', function() {
 
     /* 
-   MixitUp
+   Projects grid is rendered by github-projects.js
    ========================================================================== */
-  $('#portfolio').mixItUp();
 
   /* 
    One Page Navigation & wow js

@@ -20,9 +20,8 @@
           <span class="icon-menu"></span>
           <span class="icon-menu"></span>
         </button>
-        <a href="{% url 'website:index' %}" class="navbar-brand">
-          <span class="brand-mark">PF</span>
-          <span class="brand-text">Parsa</span>
+        <a href="{% url 'website:index' %}" class="navbar-brand" aria-label="Parsa — home">
+          <span class="brand-text"><span class="brand-word">parsa</span><span class="brand-dot">.</span></span>
         </a>
       </div>
       <div class="collapse navbar-collapse" id="main-navbar">
@@ -128,7 +127,7 @@
       <div class="col-md-3 col-sm-6">
         <div class="stat-item wow fadeInUp" data-wow-delay="0.1s">
           <div class="stat-icon"><i class="fa fa-folder-open"></i></div>
-          <div class="stat-number" data-count="{{ stat_projects }}">{{ stat_projects }}+</div>
+          <div class="stat-number" data-count="{{ stat_projects }}" data-stat="projects">{{ stat_projects }}+</div>
           <div class="stat-label">{{ t.stat_projects }}</div>
         </div>
       </div>
@@ -278,48 +277,32 @@
 <section id="projects" class="projects-section">
   <div class="container">
     <h2 class="section-title wow fadeInDown" data-wow-delay="0.2s">{{ t.projects_title }}</h2>
-    <div class="filter-controls wow fadeInUp" data-wow-delay="0.3s">
-      <a class="filter-btn active" data-filter="all">{{ t.projects_all }}</a>
-      {% for category in project_categories %}
-      <a class="filter-btn" data-filter=".{{ category.name|lower }}">{{ category.name }}</a>
-      {% endfor %}
-    </div>
-    <div id="portfolio" class="row">
-      {% for project in projects %}
-      <div class="col-sm-6 col-md-4 col-lg-4 mix {{ project.category.name|lower }} wow fadeInUp" data-wow-delay="{{ forloop.counter0|add:1 }}00ms">
-        <div class="project-card">
-          <div class="project-img-wrap">
-            {% if project.image %}
-            <img src="{{ project.image.url }}" alt="{{ project.title }}" />
-            {% else %}
-            <img src="{% static 'img/gallery/img-1.jpg' %}" alt="{{ project.title }}" />
-            {% endif %}
-            <div class="project-overlay">
-              {% if project.image %}
-              <a class="lightbox preview" href="{{ project.image.url }}" title="Preview"><i class="fa fa-eye"></i></a>
-              {% endif %}
-              {% if project.github_url %}
-              <a href="{{ project.github_url }}" target="_blank" title="GitHub"><i class="fa fa-github"></i></a>
-              {% endif %}
-              {% if project.live_url %}
-              <a href="{{ project.live_url }}" target="_blank" title="Live"><i class="fa fa-external-link"></i></a>
-              {% endif %}
-            </div>
-          </div>
-          <div class="project-info">
-            <h4>{{ project.title }}</h4>
-            <p>{{ project.description|truncatewords:15|default:project.technologies }}</p>
-            <div class="project-tags">
-              {% if project.technologies %}
-              {% for tech in project.technologies|cut:" "|split:"," %}
-              <span class="project-tag">{{ tech }}</span>
-              {% endfor %}
-              {% endif %}
-            </div>
-          </div>
+    <p class="projects-subtitle wow fadeInUp" data-wow-delay="0.25s">
+      {{ t.projects_sub }} <a href="https://github.com/ParsaPRF" target="_blank" rel="noopener">@ParsaPRF</a>
+    </p>
+    <div class="filter-controls wow fadeInUp" data-wow-delay="0.3s" id="project-filters"></div>
+    <div id="github-projects" class="row projects-grid"
+         data-github-user="ParsaPRF"
+         data-github-api="https://api.github.com/users/ParsaPRF/repos?per_page=100&sort=pushed"
+         data-exclude="ParsaPRF,ParsaPRF.github.io"
+         data-label-all="{{ t.projects_all }}"
+         data-label-updated="{{ t.projects_updated }}"
+         data-label-ago="{{ t.projects_ago }}"
+         data-label-fork="{{ t.projects_fork }}"
+         data-label-empty="{{ t.projects_empty }}"
+         data-label-error="{{ t.projects_error }}">
+      <noscript>
+        <div class="col-12">
+          <p class="projects-note">{{ t.projects_noscript }}
+            <a href="https://github.com/ParsaPRF?tab=repositories" target="_blank" rel="noopener">github.com/ParsaPRF</a>
+          </p>
         </div>
-      </div>
-      {% endfor %}
+      </noscript>
+    </div>
+    <div class="projects-footer wow fadeInUp" data-wow-delay="0.4s">
+      <a class="btn-outline" href="https://github.com/ParsaPRF?tab=repositories" target="_blank" rel="noopener">
+        <i class="fa fa-github"></i> {{ t.projects_see_all }}
+      </a>
     </div>
   </div>
 </section>
@@ -499,4 +482,8 @@
 <a href="#" class="back-to-top">
   <i class="fa fa-arrow-up"></i>
 </a>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/github-projects.js' %}"></script>
 {% endblock %}
