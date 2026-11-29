@@ -1,5 +1,10 @@
 # Amir Parsa Fatholahi - CV Website
 
+[![Live on GitHub Pages](https://img.shields.io/badge/live-parsaprf.github.io-36BCF7?style=flat-square&logo=githubpages&logoColor=white)](https://parsaprf.github.io/)
+[![Persian version](https://img.shields.io/badge/فارسی-parsaprf.github.io%2Ffa%2F-8A2BE2?style=flat-square)](https://parsaprf.github.io/fa/)
+
+**Live site:** <https://parsaprf.github.io/> (Persian: <https://parsaprf.github.io/fa/>) — a static export of this Django app published from [ParsaPRF/ParsaPRF.github.io](https://github.com/ParsaPRF/ParsaPRF.github.io).
+
 A professional resume/CV website built with Django 5.2, featuring a modern design with dark mode support.
 
 ## Features
