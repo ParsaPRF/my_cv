@@ -1,4 +1,4 @@
-﻿  :root {
+  :root {
     --primary: #6c5ce7;
     --primary-light: #a29bfe;
     --accent: #00cec9;
@@ -1302,11 +1302,14 @@
     padding-top: 6px;
   }
   .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-family: inherit;
     line-height: 1.5;
   }
   .filter-btn .filter-count {
-    margin-inline-start: 8px;
+    margin: 0;
     font-size: 11.5px;
     opacity: 0.72;
   }
