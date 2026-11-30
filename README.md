@@ -98,7 +98,32 @@ Django's console backend (messages are printed in the terminal instead of sent).
    python manage.py send_test_email
    ```
 
-   It prints the backend/host/recipient and sends a test message.
+   It prints the transport/backend/host/recipient and sends a test message.
+
+### If outbound SMTP is blocked (Resend HTTPS API)
+
+Many Iranian ISPs (and some corporate networks) reset the TLS handshake to
+`smtp.gmail.com:587`, so Gmail SMTP cannot be used from that machine even with a
+valid app password. HTTPS still works, so the project also ships a Resend
+backend selected automatically when `RESEND_API_KEY` is set:
+
+1. Sign up at <https://resend.com> (free tier: 100 e-mails/day) and verify the
+   destination mailbox.
+2. Create an API key with **Sending access** and put it in `.env`:
+
+   ```bash
+   RESEND_API_KEY=re_xxxxxxxx_xxxxxxxxxxxxxxxx
+   RESEND_FROM=CV Contact <onboarding@resend.dev>
+   ```
+
+   Without a verified custom domain, Resend only allows `onboarding@resend.dev`
+   as the sender and your own verified address as the recipient — enough for a
+   personal contact form.
+
+3. `python manage.py send_test_email` — the transport line should read
+   `transport: resend`.
+
+`EMAIL_TRANSPORT` can force one of `resend`, `smtp`, `console` explicitly.
 
 4. Submit the form from `/` or `/contact/`: the message is saved in the admin
    panel (Contact messages) and a copy is emailed with `Reply-To` set to the

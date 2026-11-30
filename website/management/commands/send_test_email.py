@@ -17,6 +17,7 @@ class Command(BaseCommand):
                 'Copy .env.example to .env and fill in the SMTP credentials.'
             )
 
+        self.stdout.write(f'transport: {getattr(settings, "EMAIL_TRANSPORT", "?")}')
         self.stdout.write(f'backend: {settings.EMAIL_BACKEND}')
         self.stdout.write(
             f'host:    {settings.EMAIL_HOST}:{settings.EMAIL_PORT} '

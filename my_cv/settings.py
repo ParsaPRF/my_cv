@@ -130,16 +130,34 @@ EMAIL_TIMEOUT = int(os.environ.get('EMAIL_TIMEOUT', '15'))
 
 # Where the notification lands (`parsatf98@gmail.com` by default: the SMTP user).
 CONTACT_RECIPIENT = os.environ.get('CONTACT_RECIPIENT', '') or EMAIL_HOST_USER
-DEFAULT_FROM_EMAIL = (
-    os.environ.get('DEFAULT_FROM_EMAIL', '')
-    or (f'CV Contact <{EMAIL_HOST_USER}>' if EMAIL_HOST_USER else 'noreply@localhost')
+
+# Transport selection:
+#   resend  -> HTTPS API (works on networks that block outbound SMTP)
+#   smtp    -> classic SMTP login (Gmail app password etc.)
+#   console -> development fallback: the message is printed, not sent
+RESEND_API_KEY = os.environ.get('RESEND_API_KEY', '').strip()
+RESEND_FROM = (
+    os.environ.get('RESEND_FROM', '').strip()
+    or 'CV Contact <onboarding@resend.dev>'
+)
+EMAIL_TRANSPORT = (
+    os.environ.get('EMAIL_TRANSPORT', '').strip().lower()
+    or ('resend' if RESEND_API_KEY else ('smtp' if EMAIL_HOST_PASSWORD else 'console'))
 )
 
-EMAIL_BACKEND = os.environ.get(
-    'EMAIL_BACKEND',
-    'django.core.mail.backends.smtp.EmailBackend'
-    if EMAIL_HOST_PASSWORD
-    else 'django.core.mail.backends.console.EmailBackend',
+if os.environ.get('EMAIL_BACKEND'):
+    EMAIL_BACKEND = os.environ['EMAIL_BACKEND']
+elif EMAIL_TRANSPORT == 'resend':
+    EMAIL_BACKEND = 'website.email_backends.ResendEmailBackend'
+elif EMAIL_TRANSPORT == 'smtp':
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+else:
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+DEFAULT_FROM_EMAIL = (
+    os.environ.get('DEFAULT_FROM_EMAIL', '').strip()
+    or (RESEND_FROM if EMAIL_TRANSPORT == 'resend' else '')
+    or (f'CV Contact <{EMAIL_HOST_USER}>' if EMAIL_HOST_USER else 'noreply@localhost')
 )
 
 # Summernote Settings
