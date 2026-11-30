@@ -2,10 +2,23 @@
 {% load static %}
 {% load custom_filters %}
 
-{% block title %}{{ profile.name|default:"Amir Parsa Fatholahi" }} - CV{% endblock %}
+{% block title %}{{ profile.name|default:"Amir Parsa Fatholahi" }} - {{ t.doc_suffix }}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/website.css' %}">
+{% endblock %}
+
+{% block seo %}
+{% if lang == 'fa' %}
+<meta name="description" content="امیر پارسا فتح‌اللهی — طراح و توسعه‌دهنده وب. رزومه، مهارت‌ها، پروژه‌ها و راه‌های تماس.">
+<meta name="keywords" content="توسعه‌دهنده وب, پایتون, جنگو, فرانت‌اند, بک‌اند, نمونه‌کار, رزومه, CV">
+<meta property="og:title" content="امیر پارسا فتح‌اللهی — رزومه">
+<meta property="og:description" content="طراح و توسعه‌دهنده وب، متخصص پایتون و جنگو و تکنولوژی‌های مدرن وب.">
+<meta name="twitter:title" content="امیر پارسا فتح‌اللهی — رزومه">
+<meta name="twitter:description" content="طراح و توسعه‌دهنده وب، متخصص پایتون و جنگو و تکنولوژی‌های مدرن وب.">
+{% else %}
+{{ block.super }}
+{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -34,14 +47,12 @@
           <li class="nav-item"><a class="nav-link" href="#projects">{{ t.nav_projects }}</a></li>
           <li class="nav-item"><a class="nav-link" href="#languages">{{ t.nav_languages }}</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact">{{ t.nav_contact }}</a></li>
-          <li class="nav-item d-flex align-items-center">
-            <a href="{% if lang == 'en' %}{% url 'website:set_language' 'fa' %}{% else %}{% url 'website:set_language' 'en' %}{% endif %}" class="lang-toggle-btn ml-2">
-              <i class="fa fa-globe"></i> {% if lang == 'en' %}FA{% else %}EN{% endif %}
+          <li class="nav-item nav-actions">
+            <a href="{% if lang == 'en' %}{% url 'website:set_language' 'fa' %}{% else %}{% url 'website:set_language' 'en' %}{% endif %}" class="lang-toggle-btn" aria-label="{% if lang == 'en' %}Switch to Persian{% else %}Switch to English{% endif %}">
+              <i class="fa fa-globe" aria-hidden="true"></i> {% if lang == 'en' %}FA{% else %}EN{% endif %}
             </a>
-          </li>
-          <li class="nav-item d-flex align-items-center">
-            <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Dark Mode" style="background:var(--glass);border:1px solid var(--glass-border);color:var(--text-primary);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;">
-              <i class="fa fa-moon-o"></i>
+            <button id="theme-toggle" class="theme-toggle-btn" type="button" title="{{ t.theme_toggle }}" aria-label="{{ t.theme_toggle }}">
+              <i class="fa fa-moon-o" aria-hidden="true"></i>
             </button>
           </li>
         </ul>
@@ -55,14 +66,12 @@
       <li><a href="#projects">{{ t.nav_projects }}</a></li>
       <li><a href="#languages">{{ t.nav_languages }}</a></li>
       <li><a href="#contact">{{ t.nav_contact }}</a></li>
-      <li>
-        <a href="{% if lang == 'en' %}{% url 'website:set_language' 'fa' %}{% else %}{% url 'website:set_language' 'en' %}{% endif %}" class="lang-toggle-btn" style="margin:8px 16px;">
-          <i class="fa fa-globe"></i> {% if lang == 'en' %}FA{% else %}EN{% endif %}
+      <li class="mobile-actions">
+        <a href="{% if lang == 'en' %}{% url 'website:set_language' 'fa' %}{% else %}{% url 'website:set_language' 'en' %}{% endif %}" class="lang-toggle-btn">
+          <i class="fa fa-globe" aria-hidden="true"></i> {% if lang == 'en' %}FA{% else %}EN{% endif %}
         </a>
-      </li>
-      <li>
-        <button id="theme-toggle-mobile" class="theme-toggle-btn" title="Toggle Dark Mode" style="background:var(--glass);border:1px solid var(--glass-border);color:var(--text-primary);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;">
-          <i class="fa fa-moon-o"></i>
+        <button id="theme-toggle-mobile" class="theme-toggle-btn" type="button" title="{{ t.theme_toggle }}" aria-label="{{ t.theme_toggle }}">
+          <i class="fa fa-moon-o" aria-hidden="true"></i>
         </button>
       </li>
     </ul>
@@ -128,29 +137,29 @@
       <div class="col-md-3 col-sm-6">
         <div class="stat-item wow fadeInUp" data-wow-delay="0.1s">
           <div class="stat-icon"><i class="fa fa-folder-open"></i></div>
-          <div class="stat-number" data-count="{{ stat_projects }}" data-stat="projects">{{ stat_projects }}+</div>
+          <div class="stat-number" data-count="{{ stat_projects }}" data-stat="projects">{{ stat_projects|digits:lang }}+</div>
           <div class="stat-label">{{ t.stat_projects }}</div>
         </div>
       </div>
       <div class="col-md-3 col-sm-6">
         <div class="stat-item wow fadeInUp" data-wow-delay="0.2s">
           <div class="stat-icon"><i class="fa fa-clock-o"></i></div>
-          <div class="stat-number" data-count="{{ stat_experience }}">{{ stat_experience }}+</div>
+          <div class="stat-number" data-count="{{ stat_experience }}">{{ stat_experience|digits:lang }}+</div>
           <div class="stat-label">{{ t.stat_experience }}</div>
         </div>
       </div>
       <div class="col-md-3 col-sm-6">
         <div class="stat-item wow fadeInUp" data-wow-delay="0.3s">
           <div class="stat-icon"><i class="fa fa-code"></i></div>
-          <div class="stat-number" data-count="{{ stat_skills }}">{{ stat_skills }}+</div>
+          <div class="stat-number" data-count="{{ stat_skills }}">{{ stat_skills|digits:lang }}+</div>
           <div class="stat-label">{{ t.stat_skills }}</div>
         </div>
       </div>
       <div class="col-md-3 col-sm-6">
         <div class="stat-item wow fadeInUp" data-wow-delay="0.4s">
           <div class="stat-icon"><i class="fa fa-database"></i></div>
-          <div class="stat-number" data-count="{{ stat_langs }}">{{ stat_langs }}+</div>
-          <div class="stat-label">{{ t.lang_title }}</div>
+          <div class="stat-number" data-count="{{ stat_langs }}">{{ stat_langs|digits:lang }}+</div>
+          <div class="stat-label">{{ t.stat_langs }}</div>
         </div>
       </div>
     </div>
@@ -176,7 +185,7 @@
           <p>{{ profile.bio|default:"Computer Science student with a passion for web design and development. Experienced with modern frontend and backend technologies, always eager to learn new topics." }}</p>
           <ul class="about-info-list">
             <li><span class="info-label">{{ t.about_name }}</span> <span class="info-value">{{ profile.name|default:"Amir Parsa Fatholahi" }}</span></li>
-            <li><span class="info-label">{{ t.about_age }}</span> <span class="info-value">{{ profile.age|default:"21" }}</span></li>
+            <li><span class="info-label">{{ t.about_age }}</span> <span class="info-value">{{ profile.age|default:"21"|digits:lang }}</span></li>
             <li><span class="info-label">{{ t.about_education }}</span> <span class="info-value">{% if lang == 'fa' %}دانشجوی علوم کامپیوتر{% else %}Computer Science Student{% endif %}</span></li>
             <li><span class="info-label">{{ t.about_location }}</span> <span class="info-value">{{ profile.location|default:"Iran, Tehran" }}</span></li>
             <li>
@@ -185,18 +194,18 @@
             </li>
             <li>
               <span class="info-label">{{ t.about_phone }}</span>
-              <span class="info-value"><a href="tel:{{ profile.phone }}">{{ profile.phone|default:"09192136163" }}</a></span>
+              <span class="info-value"><a href="tel:{{ profile.phone }}">{{ profile.phone|default:"09192136163"|digits:lang }}</a></span>
             </li>
             {% if profile.linkedin %}
             <li>
               <span class="info-label">LinkedIn</span>
-              <span class="info-value"><a href="{{ profile.linkedin }}" target="_blank">Profile</a></span>
+              <span class="info-value"><a href="{{ profile.linkedin }}" target="_blank">{{ t.link_profile }}</a></span>
             </li>
             {% endif %}
             {% if profile.github %}
             <li>
               <span class="info-label">GitHub</span>
-              <span class="info-value"><a href="{{ profile.github }}" target="_blank">Profile</a></span>
+              <span class="info-value"><a href="{{ profile.github }}" target="_blank">{{ t.link_profile }}</a></span>
             </li>
             {% endif %}
           </ul>
@@ -226,12 +235,10 @@
             {{ category.name }}
           </h3>
           {% for skill in category.skills %}
-          <div class="skill-item">
-            <span class="skill-name">{{ skill.name }}</span>
-            <div class="skill-bar-wrap">
-              <div class="skill-bar-fill" style="width: {{ skill.percentage|default:'80' }}%;"></div>
-            </div>
-            <span class="skill-percent">{{ skill.percentage|default:"80" }}%</span>
+          <div class="skill-tags">
+            {% for item in skill.description|striptags|split:"," %}
+            <span class="skill-tag">{{ item }}</span>
+            {% endfor %}
           </div>
           {% endfor %}
         </div>
@@ -286,12 +293,20 @@
          data-github-user="ParsaPRF"
          data-github-api="https://api.github.com/users/ParsaPRF/repos?per_page=100&sort=pushed"
          data-exclude="ParsaPRF,ParsaPRF.github.io"
+         data-lang="{{ lang }}"
          data-label-all="{{ t.projects_all }}"
          data-label-updated="{{ t.projects_updated }}"
          data-label-ago="{{ t.projects_ago }}"
          data-label-fork="{{ t.projects_fork }}"
          data-label-empty="{{ t.projects_empty }}"
-         data-label-error="{{ t.projects_error }}">
+         data-label-error="{{ t.projects_error }}"
+         data-unit-y="{{ t.unit_y }}"
+         data-unit-mo="{{ t.unit_mo }}"
+         data-unit-w="{{ t.unit_w }}"
+         data-unit-d="{{ t.unit_d }}"
+         data-unit-h="{{ t.unit_h }}"
+         data-unit-m="{{ t.unit_m }}"
+         data-unit-now="{{ t.unit_now }}">
       <noscript>
         <div class="col-12">
           <p class="projects-note">{{ t.projects_noscript }}
@@ -331,7 +346,7 @@
               <circle class="progress-circle" cx="60" cy="60" r="54"
                 style="stroke-dashoffset: calc(339.292 - (339.292 * {{ lang_item.percentage|default:'80' }} / 100));"/>
             </svg>
-            <span class="progress-text">{{ lang_item.percentage|default:"80" }}%</span>
+            <span class="progress-text">{{ lang_item.percentage|default:"80"|percent:lang }}</span>
           </div>
           <h4>{{ lang_item.name }}</h4>
           <p class="proglang-desc">{{ lang_item.technologies }}</p>
@@ -389,7 +404,7 @@
             <div class="cic-icon"><i class="fa fa-phone"></i></div>
             <div>
               <h5>{{ t.about_phone }}</h5>
-              <a href="tel:{{ profile.phone }}">{{ profile.phone|default:"09192136163" }}</a>
+              <a href="tel:{{ profile.phone }}">{{ profile.phone|default:"09192136163"|digits:lang }}</a>
             </div>
           </div>
           {% if profile.github %}
@@ -473,7 +488,7 @@
         </ul>
         <div class="footer-divider"></div>
         <p class="footer-text">
-          &copy; 2026 <span>{{ profile.name|default:"Amir Parsa Fatholahi" }}</span>. {{ t.footer_copyright }}
+          {% now "Y" as current_year %}&copy; {{ current_year|digits:lang }} <span>{{ profile.name|default:"Amir Parsa Fatholahi" }}</span>. {{ t.footer_copyright }}
         </p>
       </div>
     </div>

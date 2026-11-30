@@ -13,7 +13,7 @@ class ProfileAdmin(SummernoteModelAdmin):
     summernote_fields = ('bio', 'bio_fa')
     fieldsets = (
         ('Personal Info', {
-            'fields': ('name', 'title', 'title_fa', 'bio', 'bio_fa', 'age', 'location', 'photo')
+            'fields': ('name', 'name_fa', 'title', 'title_fa', 'bio', 'bio_fa', 'age', 'location', 'location_fa', 'photo')
         }),
         ('Contact Info', {
             'fields': ('email', 'phone')
@@ -40,14 +40,14 @@ class SkillAdmin(admin.ModelAdmin):
 
 @admin.register(Education)
 class EducationAdmin(SummernoteModelAdmin):
-    list_display = ('title', 'title_fa', 'institution', 'period', 'order')
+    list_display = ('title', 'title_fa', 'institution', 'period', 'period_fa', 'order')
     ordering = ('order',)
     summernote_fields = ('description', 'description_fa')
 
 
 @admin.register(Experience)
 class ExperienceAdmin(SummernoteModelAdmin):
-    list_display = ('title', 'title_fa', 'period', 'order')
+    list_display = ('title', 'title_fa', 'period', 'period_fa', 'order')
     ordering = ('order',)
     summernote_fields = ('description', 'description_fa')
 

@@ -98,7 +98,7 @@
     font-family: 'Vazir', 'Tahoma', 'Arial', sans-serif;
   }
 
-  /* â”€â”€ Language Toggle â”€â”€ */
+  /* --- Language Toggle --- */
   .lang-toggle-btn {
     background: var(--glass);
     border: 1px solid var(--glass-border);
@@ -125,7 +125,89 @@
     text-decoration: none;
   }
 
-  /* â”€â”€ Navbar â”€â”€ */
+  /* ---- Navbar actions: language + theme, one measured row ---- */
+  .navbar .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* physical `ml-*` flipped sides in RTL; keep the gap logical */
+    margin-inline-start: 18px;
+  }
+  .navbar .nav-actions .lang-toggle-btn {
+    height: 36px;
+    padding: 0 15px;
+    gap: 7px;
+    border-radius: 18px;
+    flex: 0 0 auto;
+  }
+  .theme-toggle-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    line-height: 1;
+    transition: background 0.3s ease, color 0.3s ease,
+                border-color 0.3s ease, transform 0.3s ease;
+  }
+  .theme-toggle-btn:hover,
+  .theme-toggle-btn:focus-visible {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    transform: rotate(-12deg);
+    outline: none;
+  }
+  .theme-toggle-btn i {
+    font-size: 15px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  /* Mobile drawer: the two controls sit side by side on one row. The drawer is
+     a slicknav clone of the navbar list, so it needs the prefixed selectors. */
+  .mobile-menu .mobile-actions,
+  .slicknav_nav .mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 16px 6px;
+    padding: 0;
+    list-style: none;
+  }
+  .mobile-menu .mobile-actions .lang-toggle-btn,
+  .slicknav_nav .mobile-actions .lang-toggle-btn {
+    height: 36px;
+    padding: 0 15px;
+    margin: 0;
+    border-radius: 18px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+  }
+  .slicknav_nav .mobile-actions .theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+  }
+
+  /* --- Navbar --- */
   .navbar.indigo {
     background: var(--navbar-bg) !important;
     backdrop-filter: blur(20px);
@@ -166,7 +248,7 @@
     color: var(--accent) !important;
   }
 
-  /* â”€â”€ Hero Section â”€â”€ */
+  /* --- Hero Section --- */
   #hero-area {
     min-height: 100vh;
     display: flex;
@@ -414,7 +496,7 @@
     50% { transform: translateX(-50%) translateY(10px); }
   }
 
-  /* â”€â”€ Stats Section â”€â”€ */
+  /* --- Stats Section --- */
   .stats-section {
     background: var(--card-bg);
     padding: 60px 0;
@@ -451,7 +533,7 @@
     letter-spacing: 1px;
   }
 
-  /* â”€â”€ Section Titles â”€â”€ */
+  /* --- Section Titles --- */
   .section-title {
     font-size: clamp(28px, 4vw, 42px);
     font-weight: 800;
@@ -470,7 +552,7 @@
     border-radius: 2px;
   }
 
-  /* â”€â”€ About Section â”€â”€ */
+  /* --- About Section --- */
   .about-section {
     background: var(--page-bg);
   }
@@ -593,7 +675,7 @@
     text-decoration: none;
   }
 
-  /* â”€â”€ Skills Section â”€â”€ */
+  /* --- Skills Section --- */
   .skills-section {
     background: var(--page-bg);
     padding: 80px 0;
@@ -633,6 +715,27 @@
     color: #fff;
     font-size: 16px;
     flex-shrink: 0;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .skill-tag {
+    background: var(--soft-fill);
+    border: 1px solid var(--hairline);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 9px 12px;
+    border-radius: 9px;
+    transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+  .skill-tag:hover {
+    color: var(--tag-ink);
+    background: var(--tag-bg);
+    border-color: transparent;
   }
   .skill-item {
     display: flex;
@@ -685,7 +788,7 @@
     text-align: right;
   }
 
-  /* â”€â”€ Resume Section â”€â”€ */
+  /* --- Resume Section --- */
   .resume-section {
     background: var(--page-bg);
     padding: 80px 0;
@@ -772,7 +875,7 @@
     color: var(--accent);
   }
 
-  /* â”€â”€ Projects Section â”€â”€ */
+  /* --- Projects Section --- */
   .projects-section {
     background: var(--page-bg);
     padding: 80px 0;
@@ -894,7 +997,7 @@
     font-weight: 500;
   }
 
-  /* â”€â”€ Programming Languages â”€â”€ */
+  /* --- Programming Languages --- */
   .proglang-section {
     background: var(--page-bg);
     padding: 80px 0;
@@ -960,7 +1063,7 @@
     color: var(--text-secondary);
   }
 
-  /* â”€â”€ Language Certificates â”€â”€ */
+  /* --- Language Certificates --- */
   .certificates-section {
     background: var(--card-bg);
     padding: 60px 0;
@@ -1006,7 +1109,7 @@
     margin: 0;
   }
 
-  /* â”€â”€ Contact Section â”€â”€ */
+  /* --- Contact Section --- */
   .contact-section {
     background: var(--page-bg);
     padding: 80px 0;
@@ -1113,7 +1216,7 @@
     box-shadow: 0 8px 25px rgba(108, 92, 231, 0.4);
   }
 
-  /* â”€â”€ Footer â”€â”€ */
+  /* --- Footer --- */
   .site-footer {
     background: var(--card-bg);
     padding: 50px 0 30px;
@@ -1156,7 +1259,7 @@
     border-radius: 2px;
   }
 
-  /* â”€â”€ Back to Top â”€â”€ */
+  /* --- Back to Top --- */
   /* jQuery's fadeIn()/fadeOut() used to rewrite `display` to `inline`, which
      broke the flex centring and exposed the blue square main.css paints behind
      the icon. Visibility now rides on .is-visible, so geometry stays intact. */
@@ -1231,7 +1334,7 @@
     outline-offset: 4px;
   }
 
-  /* â”€â”€ RTL Adjustments â”€â”€ */
+  /* --- RTL Adjustments --- */
   html[dir="rtl"] .navbar .mr-auto {
     margin-right: 0 !important;
     margin-left: auto !important;
@@ -1321,6 +1424,39 @@
       left: 20px;
       right: auto;
       transform: translateX(-50%);
+    }
+  }
+
+  /* Mobile navbar: main.css absolutely positions .navbar-brand with no
+     horizontal inset and slicknav floats its button to the physical right,
+     so the wordmark sat flush against (or under) the menu button. Pin both
+     edges explicitly and mirror the button for the RTL build. */
+  @media (max-width: 768px) {
+    .navbar-header {
+      position: relative;
+      min-height: 58px;
+    }
+    .navbar-header .navbar-brand,
+    .top-nav-collapse .navbar-brand {
+      position: absolute;
+      /* The header also contains the drawer, so anchor to its first row
+         (slicknav button: 11px + 35px + 11px) instead of 50% height. */
+      top: 0;
+      height: 57px;
+      left: 15px;
+      right: auto;
+      padding: 0 !important;
+      z-index: 3;
+    }
+    html[dir="rtl"] .navbar-header .navbar-brand {
+      left: auto;
+      right: 15px;
+    }
+    html[dir="rtl"] .slicknav_btn {
+      float: left;
+    }
+    html[dir="rtl"] .slicknav_nav a {
+      text-align: right;
     }
   }
 

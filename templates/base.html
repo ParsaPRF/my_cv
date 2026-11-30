@@ -90,8 +90,6 @@
 
     <script>
       // Dark Mode Toggle
-      const themeToggle = document.getElementById('theme-toggle');
-      const themeToggleMobile = document.getElementById('theme-toggle-mobile');
       const body = document.body;
       
       // Check for saved theme preference or default to light
@@ -119,12 +117,15 @@
         updateIcons(isDark);
       }
       
-      if (themeToggle) {
-        themeToggle.addEventListener('click', toggleTheme);
-      }
-      if (themeToggleMobile) {
-        themeToggleMobile.addEventListener('click', toggleTheme);
-      }
+      // Delegated on purpose: the mobile drawer is a slicknav clone of the navbar
+      // list (and slicknav strips ids), so its copy of the button only exists
+      // after jQuery builds the menu.
+      document.addEventListener('click', event => {
+        const toggle = event.target.closest('.theme-toggle-btn');
+        if (!toggle) return;
+        event.preventDefault();
+        toggleTheme();
+      });
     </script>
   </body>
 </html>

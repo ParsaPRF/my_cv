@@ -21,10 +21,8 @@ def localize_obj(obj, lang, fields):
 def localize_profile(profile, lang):
     if not profile:
         return None
-    data = localize_obj(profile, lang, ['title', 'bio'])
-    data['name'] = profile.name
+    data = localize_obj(profile, lang, ['name', 'title', 'bio', 'location'])
     data['age'] = profile.age
-    data['location'] = profile.location
     data['email'] = profile.email
     data['phone'] = profile.phone
     data['linkedin'] = profile.linkedin

@@ -175,7 +175,7 @@ def download_cv(request):
     elements = []
 
     if is_fa:
-        name_display = fa(profile.name)
+        name_display = fa(profile.name_fa or profile.name)
         title_display = fa(profile.title_fa or profile.title)
         bio_display = fa(profile.bio_fa or profile.bio)
     else:
@@ -190,7 +190,7 @@ def download_cv(request):
     if is_fa:
         contact_items.append(fa(f"ایمیل: {profile.email}"))
         contact_items.append(fa(f"تلفن: {profile.phone}"))
-        contact_items.append(fa(f"محل سکونت: {profile.location}"))
+        contact_items.append(fa(f"محل سکونت: {profile.location_fa or profile.location}"))
     else:
         contact_items.append(f"Email: {profile.email}")
         contact_items.append(f"Phone: {profile.phone}")
@@ -224,7 +224,8 @@ def download_cv(request):
                 edu_inst = edu.institution
                 edu_desc = edu.description
             elements.append(Paragraph(f"<b>{edu_title}</b>", body_style))
-            elements.append(Paragraph(f"{edu_inst} | {edu.period}", small_style))
+            edu_period = fa(edu.period_fa or edu.period) if is_fa else edu.period
+            elements.append(Paragraph(f"{edu_inst} | {edu_period}", small_style))
             elements.append(Paragraph(edu_desc, small_style))
             elements.append(Spacer(1, 2*mm))
 
@@ -242,7 +243,8 @@ def download_cv(request):
                 exp_title = exp.title
                 exp_desc = exp.description
             elements.append(Paragraph(f"<b>{exp_title}</b>", body_style))
-            elements.append(Paragraph(exp.period, small_style))
+            exp_period = fa(exp.period_fa or exp.period) if is_fa else exp.period
+            elements.append(Paragraph(exp_period, small_style))
             elements.append(Paragraph(exp_desc, small_style))
             elements.append(Spacer(1, 2*mm))
 
