@@ -37,6 +37,7 @@ def localize_categories(categories, lang):
     result = []
     for cat in categories:
         data = localize_obj(cat, lang, ['name'])
+        data['icon'] = cat.icon or 'fa-code'
         data['skills'] = []
         for skill in cat.skills.all():
             s = localize_obj(skill, lang, ['name', 'description'])

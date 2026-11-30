@@ -10,11 +10,11 @@
 
 {% block seo %}
 {% if lang == 'fa' %}
-<meta name="description" content="امیر پارسا فتح‌اللهی — طراح و توسعه‌دهنده وب. رزومه، مهارت‌ها، پروژه‌ها و راه‌های تماس.">
+<meta name="description" content="امیر پارسا فتح الهی — طراح و توسعه‌دهنده وب. رزومه، مهارت‌ها، پروژه‌ها و راه‌های تماس.">
 <meta name="keywords" content="توسعه‌دهنده وب, پایتون, جنگو, فرانت‌اند, بک‌اند, نمونه‌کار, رزومه, CV">
-<meta property="og:title" content="امیر پارسا فتح‌اللهی — رزومه">
+<meta property="og:title" content="امیر پارسا فتح الهی — رزومه">
 <meta property="og:description" content="طراح و توسعه‌دهنده وب، متخصص پایتون و جنگو و تکنولوژی‌های مدرن وب.">
-<meta name="twitter:title" content="امیر پارسا فتح‌اللهی — رزومه">
+<meta name="twitter:title" content="امیر پارسا فتح الهی — رزومه">
 <meta name="twitter:description" content="طراح و توسعه‌دهنده وب، متخصص پایتون و جنگو و تکنولوژی‌های مدرن وب.">
 {% else %}
 {{ block.super }}
@@ -33,9 +33,10 @@
           <span class="icon-menu"></span>
           <span class="icon-menu"></span>
         </button>
-        <a href="{% url 'website:index' %}" class="navbar-brand" dir="ltr" aria-label="Parsa — home">
+        <a href="{% url 'website:index' %}" class="navbar-brand"
+           {% if lang == 'fa' %}dir="rtl" aria-label="پارسا — خانه"{% else %}dir="ltr" aria-label="Parsa — home"{% endif %}>
           <span class="brand-bar" aria-hidden="true"></span>
-          <span class="brand-text"><span class="brand-word">parsa</span><span class="brand-dot">.</span></span>
+          <span class="brand-text"><span class="brand-word">{% if lang == 'fa' %}پارسا{% else %}parsa{% endif %}</span><span class="brand-dot">.</span></span>
         </a>
       </div>
       <div class="collapse navbar-collapse" id="main-navbar">
@@ -226,12 +227,12 @@
 <section id="skills" class="skills-section">
   <div class="container">
     <h2 class="section-title wow fadeInDown" data-wow-delay="0.2s">{{ t.skills_title }}</h2>
-    <div class="row">
+    <div class="row skills-grid">
       {% for category in skill_categories %}
       <div class="col-lg-6 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="{{ forloop.counter0|add:1 }}00ms">
         <div class="skill-category-card">
           <h3>
-            <span class="cat-icon"><i class="fa fa-code"></i></span>
+            <span class="cat-icon"><i class="fa {{ category.icon|default:'fa-code' }}"></i></span>
             {{ category.name }}
           </h3>
           {% for skill in category.skills %}

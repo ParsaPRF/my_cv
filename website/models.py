@@ -26,6 +26,10 @@ class Profile(models.Model):
 class SkillCategory(models.Model):
     name = models.CharField(max_length=100)
     name_fa = models.CharField(max_length=100, blank=True, default='')
+    icon = models.CharField(
+        max_length=50, blank=True, default='fa-code',
+        help_text='Font Awesome 4 icon class for this category, e.g. fa-desktop',
+    )
 
     class Meta:
         verbose_name_plural = 'Skill Categories'

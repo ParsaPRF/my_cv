@@ -13,7 +13,7 @@ from django.shortcuts import render
 def resume_view(request):
     # Defining profile information directly in python code without database
     profile = {
-        'full_name': 'امیرپارسا فتح الهی',
+        'full_name': 'امیر پارسا فتح الهی',
         'job_title': 'توسعه‌دهنده وب',
         'email': 'parsatf98@gmail.com',
         'phone': '+98 919 213 6163',

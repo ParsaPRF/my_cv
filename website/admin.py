@@ -29,7 +29,13 @@ class ProfileAdmin(SummernoteModelAdmin):
 
 @admin.register(SkillCategory)
 class SkillCategoryAdmin(admin.ModelAdmin):
-    list_display = ('name', 'name_fa')
+    list_display = ('name', 'name_fa', 'icon')
+    fields = ('name', 'name_fa', 'icon')
+    help_texts = {
+        'icon': 'Font Awesome 4 class shown next to the category title '
+                '(e.g. fa-desktop, fa-server, fa-wrench, fa-database, '
+                'fa-paint-brush, fa-lightbulb-o).',
+    }
 
 
 @admin.register(Skill)
