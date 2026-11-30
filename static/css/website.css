@@ -1505,8 +1505,9 @@
   }
 
   /* ── Brand lockup ─────────────────────────────────────────────────
-     A short gradient bar anchors the wordmark to the navbar edge so it
-     reads as a logo instead of a stray coloured word: [│ parsa.]      */
+     The YouTube channel emblem is the brand mark: a circular pixel-art
+     badge inside the site's gradient ring, followed by the wordmark:
+     [(mark) parsa.]                                                    */
   .navbar-brand {
     display: inline-flex;
     align-items: center;
@@ -1516,13 +1517,27 @@
     text-decoration: none !important;
     border-radius: 8px;
   }
-  .navbar-brand .brand-bar {
-    width: 4px;
-    height: 22px;
-    border-radius: 3px;
-    background: linear-gradient(180deg, var(--primary), var(--accent));
+  .navbar-brand .brand-mark {
+    width: 28px;
+    height: 28px;
+    padding: 2px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    box-shadow: 0 3px 10px var(--accent-glow);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex: 0 0 auto;
-    transition: height 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .navbar-brand .brand-mark img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: block;
+    object-fit: cover;
+    /* shows through the emblem's transparent corners */
+    background: #0d1230;
   }
   html[dir="rtl"] .navbar-brand .brand-text {
     /* Persian is cursive: any negative tracking breaks the joins. */
@@ -1550,9 +1565,9 @@
     margin-inline-start: 2px;
     text-shadow: 0 0 10px var(--accent-glow);
   }
-  .navbar-brand:hover .brand-bar {
-    height: 30px;
-    box-shadow: 0 0 14px var(--accent-glow);
+  .navbar-brand:hover .brand-mark {
+    transform: scale(1.06);
+    box-shadow: 0 4px 16px var(--accent-glow);
   }
   .navbar-brand:hover .brand-word {
     filter: brightness(1.12);

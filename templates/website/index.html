@@ -35,7 +35,7 @@
         </button>
         <a href="{% url 'website:index' %}" class="navbar-brand"
            {% if lang == 'fa' %}dir="rtl" aria-label="پارسا — خانه"{% else %}dir="ltr" aria-label="Parsa — home"{% endif %}>
-          <span class="brand-bar" aria-hidden="true"></span>
+          <span class="brand-mark" aria-hidden="true"><img src="{% static 'img/channel-mark.png' %}" alt=""></span>
           <span class="brand-text"><span class="brand-word">{% if lang == 'fa' %}پارسا{% else %}parsa{% endif %}</span><span class="brand-dot">.</span></span>
         </a>
       </div>
