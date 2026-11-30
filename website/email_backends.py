@@ -54,6 +54,9 @@ class ResendEmailBackend(BaseEmailBackend):
             headers={
                 'Authorization': f'Bearer {settings.RESEND_API_KEY}',
                 'Content-Type': 'application/json',
+                # Cloudflare in front of api.resend.com rejects the default
+                # "Python-urllib/x.y" agent with HTTP 403 / error 1010.
+                'User-Agent': 'my-cv-contact-form/1.0 (+https://parsaprf.github.io)',
             },
         )
         try:
