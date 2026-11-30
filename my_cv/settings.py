@@ -8,6 +8,32 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+
+def _load_dotenv(path):
+    """Load KEY=value pairs from a local .env file into os.environ.
+
+    Kept dependency-free on purpose: the project only needs a handful of
+    secrets (SMTP credentials), and this avoids pulling in python-dotenv.
+    Existing environment variables always win, so real deployments can set
+    secrets in the platform dashboard instead of shipping a .env file.
+    """
+    try:
+        raw = Path(path).read_text(encoding='utf-8')
+    except FileNotFoundError:
+        return
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line or line.startswith('#') or '=' not in line:
+            continue
+        key, _, value = line.partition('=')
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+_load_dotenv(BASE_DIR / '.env')
+
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-change-this-in-production')
 
 DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
@@ -85,6 +111,36 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# ---------------------------------------------------------------------------
+# Contact form email
+# ---------------------------------------------------------------------------
+# The contact form stores every message in the database and also emails it to
+# CONTACT_RECIPIENT. Credentials live in my_cv/.env (git-ignored) or in the
+# hosting platform's environment variables; see .env.example for the list.
+# Without EMAIL_HOST_PASSWORD the project falls back to the console backend,
+# so `runserver` keeps working and prints the message instead of sending it.
+EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '587'))
+EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True') == 'True'
+EMAIL_USE_SSL = os.environ.get('EMAIL_USE_SSL', 'False') == 'True'
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+EMAIL_TIMEOUT = int(os.environ.get('EMAIL_TIMEOUT', '15'))
+
+# Where the notification lands (`parsatf98@gmail.com` by default: the SMTP user).
+CONTACT_RECIPIENT = os.environ.get('CONTACT_RECIPIENT', '') or EMAIL_HOST_USER
+DEFAULT_FROM_EMAIL = (
+    os.environ.get('DEFAULT_FROM_EMAIL', '')
+    or (f'CV Contact <{EMAIL_HOST_USER}>' if EMAIL_HOST_USER else 'noreply@localhost')
+)
+
+EMAIL_BACKEND = os.environ.get(
+    'EMAIL_BACKEND',
+    'django.core.mail.backends.smtp.EmailBackend'
+    if EMAIL_HOST_PASSWORD
+    else 'django.core.mail.backends.console.EmailBackend',
+)
 
 # Summernote Settings
 SUMMERNOTE_THEME = 'bs4'

@@ -71,7 +71,10 @@
     <script src="{% static 'js/jquery.slicknav.js' %}"></script>
     <script src="{% static 'js/main.js' %}"></script>
     <script src="{% static 'js/form-validator.min.js' %}"></script>
-    <script src="{% static 'js/contact-form-script.min.js' %}"></script>
+    {% comment %}
+      The old contact-form-script.min.js AJAX-posted to a non-existent PHP
+      endpoint; the form now submits natively to Django's contact view.
+    {% endcomment %}
     <script src="{% static 'js/map.js' %}"></script>
     {% block extra_js %}{% endblock %}
 

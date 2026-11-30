@@ -65,6 +65,52 @@ Access the admin panel at `/admin` to manage:
 - Language certificates
 - Contact messages
 
+## Contact form email (SMTP)
+
+The contact form (`/contact/`) stores every submission in the `Contact` table
+**and** emails it to `CONTACT_RECIPIENT`. Credentials are read from environment
+variables or from a local `.env` file; without them the app falls back to
+Django's console backend (messages are printed in the terminal instead of sent).
+
+1. Copy the template and fill in the credentials:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   `.env` is git-ignored — never commit it.
+
+2. Gmail requires an **App Password** (16 characters), not the account password:
+
+   - Google Account → Security → turn on **2-Step Verification**
+   - Then: Security → **App passwords** → app "Mail", device "Other" → copy the
+     16-character password into `EMAIL_HOST_PASSWORD`
+   - `EMAIL_HOST_USER` and `CONTACT_RECIPIENT` are the Gmail address itself
+     (`parsatf98@gmail.com`)
+
+   Any other provider works too: adjust `EMAIL_HOST`, `EMAIL_PORT`,
+   `EMAIL_USE_TLS` / `EMAIL_USE_SSL` (e.g. Yahoo: `smtp.mail.yahoo.com:465`,
+   `EMAIL_USE_SSL=True`).
+
+3. Verify the SMTP path without using the form:
+
+   ```bash
+   python manage.py send_test_email
+   ```
+
+   It prints the backend/host/recipient and sends a test message.
+
+4. Submit the form from `/` or `/contact/`: the message is saved in the admin
+   panel (Contact messages) and a copy is emailed with `Reply-To` set to the
+   visitor's address, so you can reply directly.
+
+When deployed (e.g. Render), set the same variables in the platform's
+environment/dashboard instead of shipping a `.env` file.
+
+> The **published GitHub Pages site is static**: it has no server, so the
+> exported form uses a `mailto:` handler that opens the visitor's mail client.
+> Only a running Django instance (local or hosted) can send the mail itself.
+
 ## Project Structure
 
 ```

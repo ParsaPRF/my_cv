@@ -9,3 +9,22 @@ services:
         value: my_cv.settings
       - key: PYTHON_VERSION
         value: "3.12.0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      # Contact form e-mail ------------------------------------------------
+      # EMAIL_HOST_USER / EMAIL_HOST_PASSWORD are secrets: set them in the
+      # Render dashboard (they are intentionally not stored in this file).
+      - key: EMAIL_HOST
+        value: smtp.gmail.com
+      - key: EMAIL_PORT
+        value: "587"
+      - key: EMAIL_USE_TLS
+        value: "True"
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: CONTACT_RECIPIENT
+        value: parsatf98@gmail.com

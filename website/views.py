@@ -12,9 +12,14 @@ from reportlab.lib.enums import TA_LEFT, TA_CENTER, TA_RIGHT
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
+import logging
+
+from django.conf import settings
+from django.core.mail import EmailMessage
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.http import HttpResponse
+from django.urls import reverse
 
 from .models import (
     Profile, SkillCategory, Skill, Education, Experience,
@@ -90,18 +95,107 @@ def index_view(request):
     return render(request, 'website/index.html', context)
 
 
+logger = logging.getLogger(__name__)
+
+CONTACT_STRINGS = {
+    'en': {
+        'title': 'Send a message',
+        'intro': 'Your message is stored and emailed to me directly.',
+        'name': 'Name',
+        'email': 'Email',
+        'subject': 'Subject',
+        'message': 'Message',
+        'send': 'Send message',
+        'back': 'Back to the CV',
+        'sent': 'Thank you! Your message was sent successfully.',
+        'saved_no_email': (
+            'Your message was saved, but the email notification could not be '
+            'sent. Please write to {email} directly.'
+        ),
+        'invalid': 'Please correct the errors below.',
+    },
+    'fa': {
+        'title': 'ارسال پیام',
+        'intro': 'پیام شما ذخیره و مستقیماً به ایمیل من ارسال می‌شود.',
+        'name': 'نام',
+        'email': 'ایمیل',
+        'subject': 'موضوع',
+        'message': 'پیام',
+        'send': 'ارسال پیام',
+        'back': 'بازگشت به رزومه',
+        'sent': 'ممنون! پیام شما با موفقیت ارسال شد.',
+        'saved_no_email': (
+            'پیام شما ذخیره شد، اما ارسال ایمیل انجام نشد. لطفاً مستقیم به '
+            '{email} ایمیل بزنید.'
+        ),
+        'invalid': 'لطفاً خطاهای زیر را اصلاح کنید.',
+    },
+}
+
+
+def send_contact_notification(contact):
+    """Email a contact-form submission to ``settings.CONTACT_RECIPIENT``.
+
+    Returns ``(sent, error)`` and never raises: the message is already stored
+    in the database, so a mail outage must not turn the request into a 500.
+    """
+    recipient = settings.CONTACT_RECIPIENT
+    if not recipient:
+        return False, 'CONTACT_RECIPIENT is not configured'
+
+    subject = f"[CV] {contact.subject or 'New message from the website'}"
+    body = (
+        'New message from the CV contact form\n'
+        '\n'
+        f'Name:    {contact.name or "-"}\n'
+        f'Email:   {contact.email}\n'
+        f'Subject: {contact.subject or "-"}\n'
+        '\n'
+        f'{contact.message}\n'
+    )
+    try:
+        EmailMessage(
+            subject=subject,
+            body=body,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            to=[recipient],
+            reply_to=[contact.email] if contact.email else None,
+        ).send(fail_silently=False)
+    except Exception as exc:  # noqa: BLE001 - report, never break the form
+        logger.exception('Contact form notification email failed')
+        return False, str(exc)
+    return True, None
+
+
 def contact_view(request):
+    lang = request.COOKIES.get('lang', 'en')
+    strings = CONTACT_STRINGS['fa' if lang == 'fa' else 'en']
+
     if request.method == 'POST':
         form = ContactForm(request.POST)
         if form.is_valid():
-            form.save()
-            messages.success(request, 'Your message has been sent successfully.')
-            return redirect('website:index')
-        else:
-            messages.error(request, 'Please correct the errors below.')
+            contact = form.save()
+            sent, error = send_contact_notification(contact)
+            if sent:
+                messages.success(request, strings['sent'])
+            else:
+                logger.warning('Contact message #%s saved without email: %s', contact.pk, error)
+                messages.warning(
+                    request,
+                    strings['saved_no_email'].format(
+                        email=settings.CONTACT_RECIPIENT or '—'
+                    ),
+                )
+            return redirect(reverse('website:index') + '#contact')
+        messages.error(request, strings['invalid'])
     else:
         form = ContactForm()
-    return render(request, 'website/contact.html', {'form': form})
+
+    return render(request, 'website/contact.html', {
+        'form': form,
+        'strings': strings,
+        'contact_email': settings.CONTACT_RECIPIENT,
+    })
 
 
 def newsletter_view(request):
