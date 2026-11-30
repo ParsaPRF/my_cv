@@ -115,6 +115,23 @@
   html[dir="rtl"] {
     font-family: 'Vazir', 'Tahoma', 'Arial', sans-serif;
   }
+  /*  The rule above never reaches the Persian text: main.css sets the font on
+      <body> and on h1–h4, and those declarations win over inheritance, so the
+      FA build was painted with whatever fallback font each visitor's OS
+      offered — Tahoma/Arial/Segoe on Windows, something else everywhere else.
+      Persian text therefore looked different from one machine to the next (and
+      its vertical metrics moved the hero name around).  Pin the FA build to
+      the self-hosted Vazir below so Persian typography is identical
+      everywhere; the English build keeps main.css's Source Sans Pro.        */
+  html[dir="rtl"] body,
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4,
+  html[dir="rtl"] h5,
+  html[dir="rtl"] h6 {
+    font-family: 'Vazir', 'Tahoma', 'Arial', sans-serif;
+  }
 
   /* --- Language Toggle --- */
   .lang-toggle-btn {
@@ -403,6 +420,19 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+  /*  Persian greeting: "سلام، من امیر پارسا فتح الهی هستم".  The name alone is
+      not a sentence in Persian, so the FA hero appends a small «هستم» to it —
+      kept visually secondary so the name still carries the section.          */
+  .hero-name-suffix {
+    display: inline-block;
+    margin-inline-start: 0.16em;
+    font-size: 0.4em;
+    font-weight: 500;
+    letter-spacing: 0;
+    vertical-align: baseline;
+    color: var(--text-secondary);
+    -webkit-text-fill-color: var(--text-secondary);
   }
   .hero-role {
     font-size: clamp(18px, 3vw, 28px);
@@ -1383,15 +1413,31 @@
     margin-right: 0 !important;
     margin-left: auto !important;
   }
+  /*  Persian info rows read right-to-left: label on the right, value on the
+      left — the mirror image of the English build.  `row-reverse` on an
+      already-RTL flex row flipped them back into the LTR order, which is why
+      the Persian table looked mirrored/wrong; `row` lets the RTL direction do
+      the mirroring on its own.                                               */
   html[dir="rtl"] .about-info-list li {
-    flex-direction: row-reverse;
+    flex-direction: row;
     justify-content: space-between;
   }
   html[dir="rtl"] .about-info-list .info-label {
     text-align: right;
+    text-transform: none;
+    letter-spacing: 0;
   }
   html[dir="rtl"] .about-info-list .info-value {
-    text-align: right;
+    text-align: left;
+  }
+  /*  Vazir's own ascent + descent add up to about 1.61em, so inside the 1.1em
+      line box this name uses, the Persian glyphs hug the very top of the box
+      (≈4px of headroom left, against the ≈13px the Latin face leaves) and the
+      tails of ح/ی reach almost to the bottom.  That is what pushed the FA name
+      against «سلام، من» above it and onto the role line below it, so reserve
+      room under the name and let it settle; the English hero is untouched.  */
+  html[dir="rtl"] .hero-name {
+    padding-bottom: 0.22em;
   }
   html[dir="rtl"] .skill-item {
     flex-direction: row-reverse;
