@@ -367,7 +367,13 @@
       <div class="col-md-8 offset-md-2">
         {% for cert in language_certificates %}
         <div class="cert-card wow fadeInUp" data-wow-delay="{{ forloop.counter0|add:1 }}00ms">
-          <div class="cert-icon"><i class="fa fa-certificate"></i></div>
+          <div class="cert-icon">
+            {% if cert.logo == 'ili' %}
+            <img src="{% static 'img/ili-logo.svg' %}" alt="ILI" class="cert-icon-logo">
+            {% else %}
+            <i class="fa fa-certificate"></i>
+            {% endif %}
+          </div>
           <div>
             <h4>{{ cert.title }}</h4>
             <p>{{ cert.institution }} &mdash; {{ cert.level }}</p>

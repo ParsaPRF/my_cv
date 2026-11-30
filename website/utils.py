@@ -96,5 +96,6 @@ def localize_certificates(items, lang):
     result = []
     for item in items:
         data = localize_obj(item, lang, ['title', 'institution', 'level'])
+        data['logo'] = item.logo or ''
         result.append(data)
     return result

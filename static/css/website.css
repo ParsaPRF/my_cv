@@ -1134,6 +1134,13 @@
     font-size: 22px;
     flex-shrink: 0;
   }
+  /* Brand logo rendered as a white mark inside the same gradient tile,
+     so it carries the same visual weight as the Font Awesome icons. */
+  .cert-icon .cert-icon-logo {
+    width: 40px;
+    height: 40px;
+    display: block;
+  }
   .cert-card h4 {
     font-size: 16px;
     font-weight: 700;

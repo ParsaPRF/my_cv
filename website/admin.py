@@ -93,7 +93,9 @@ class ProgrammingLanguageAdmin(admin.ModelAdmin):
 
 @admin.register(LanguageCertificate)
 class LanguageCertificateAdmin(admin.ModelAdmin):
-    list_display = ('title', 'title_fa', 'institution', 'level')
+    list_display = ('title', 'title_fa', 'institution', 'level', 'logo')
+    fields = ('title', 'title_fa', 'institution', 'institution_fa',
+              'level', 'level_fa', 'logo')
 
 
 @admin.register(Contact)

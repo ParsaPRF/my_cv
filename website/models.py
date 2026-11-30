@@ -137,6 +137,12 @@ class LanguageCertificate(models.Model):
     institution_fa = models.CharField(max_length=255, blank=True, default='')
     level = models.CharField(max_length=50)
     level_fa = models.CharField(max_length=50, blank=True, default='')
+    logo = models.CharField(
+        max_length=50, blank=True, default='',
+        help_text="Optional brand mark shown instead of the generic certificate "
+                  "icon. Supported values: empty (default certificate icon), "
+                  "'ili' (Iran Language Institute / کانون زبان ایران logo).",
+    )
 
     def __str__(self):
         return self.title
