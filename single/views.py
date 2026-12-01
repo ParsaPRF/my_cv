@@ -3,7 +3,6 @@ from django.shortcuts import render
 from .models import Profile
 
 # TODO: این اپ قدیمی است، استفاده نمیشود
-# home() is not in urls either, resume_view is the only thing wired up
 
 
 def home(request):
