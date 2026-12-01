@@ -1,3 +1,6 @@
+import logging
+import time
+
 import arabic_reshaper
 from bidi.algorithm import get_display
 from reportlab.lib.pagesizes import A4
@@ -11,8 +14,6 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_LEFT, TA_CENTER, TA_RIGHT
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-
-import logging
 
 from django.conf import settings
 from django.core.mail import EmailMessage
@@ -47,6 +48,8 @@ COLOR_LIGHT_TEXT = HexColor('#636e72')
 COLOR_BG_LIGHT = HexColor('#f8f9fa')
 COLOR_LINE = HexColor('#dfe6e9')
 
+logger = logging.getLogger(__name__)
+
 
 def fa(text):
     if not text:
@@ -58,7 +61,14 @@ def fa(text):
 def set_language(request, lang):
     if lang in ['en', 'fa']:
         response = redirect('website:index')
-        response.set_cookie('lang', lang, max_age=365*24*60*60)
+        # کوکی زبان را سرور می‌خواند، پس httponly مشکلی ایجاد نمی‌کند
+        response.set_cookie(
+            'lang', lang,
+            max_age=365*24*60*60,
+            httponly=True,
+            samesite='Lax',
+            secure=not settings.DEBUG,
+        )
         return response
     return redirect('website:index')
 
@@ -95,8 +105,6 @@ def index_view(request):
     return render(request, 'website/index.html', context)
 
 
-logger = logging.getLogger(__name__)
-
 CONTACT_STRINGS = {
     'en': {
         'title': 'Send a message',
@@ -113,6 +121,7 @@ CONTACT_STRINGS = {
             'sent. Please write to {email} directly.'
         ),
         'invalid': 'Please correct the errors below.',
+        'too_many': 'Too many messages from this browser. Please wait a few minutes and try again.',
     },
     'fa': {
         'title': 'ارسال پیام',
@@ -129,16 +138,30 @@ CONTACT_STRINGS = {
             '{email} ایمیل بزنید.'
         ),
         'invalid': 'لطفاً خطاهای زیر را اصلاح کنید.',
+        'too_many': 'از این مرورگر پیام زیادی ارسال شده. چند دقیقه دیگر دوباره امتحان کنید.',
     },
 }
 
+# فرم تماس را محدود می‌کنیم تا یک نفر نتواند با اسکریپت صدها ایمیل به صندوق
+# من بفرستد. هر نشست حداکثر ۳ پیام در ۱۰ دقیقه.
+CONTACT_POST_LIMIT = 3
+CONTACT_POST_WINDOW = 10 * 60
+
+
+def contact_post_allowed(request):
+    now = time.time()
+    recent = [stamp for stamp in request.session.get('contact_times', [])
+              if now - stamp < CONTACT_POST_WINDOW]
+    if len(recent) >= CONTACT_POST_LIMIT:
+        return False
+    recent.append(now)
+    request.session['contact_times'] = recent
+    return True
+
 
 def send_contact_notification(contact):
-    """Email a contact-form submission to ``settings.CONTACT_RECIPIENT``.
-
-    Returns ``(sent, error)`` and never raises: the message is already stored
-    in the database, so a mail outage must not turn the request into a 500.
-    """
+    # (sent, error) برمی‌گرداند و هیچ‌وقت exception نمی‌دهد، چون پیام از قبل در
+    # دیتابیس ذخیره شده و خطای ایمیل نباید صفحه را ۵۰۰ کند.
     recipient = settings.CONTACT_RECIPIENT
     if not recipient:
         return False, 'CONTACT_RECIPIENT is not configured'
@@ -161,7 +184,7 @@ def send_contact_notification(contact):
             to=[recipient],
             reply_to=[contact.email] if contact.email else None,
         ).send(fail_silently=False)
-    except Exception as exc:  # noqa: BLE001 - report, never break the form
+    except Exception as exc:  # noqa: BLE001
         logger.exception('Contact form notification email failed')
         return False, str(exc)
     return True, None
@@ -172,6 +195,14 @@ def contact_view(request):
     strings = CONTACT_STRINGS['fa' if lang == 'fa' else 'en']
 
     if request.method == 'POST':
+        if not contact_post_allowed(request):
+            messages.error(request, strings['too_many'])
+            return render(request, 'website/contact.html', {
+                'form': ContactForm(request.POST),
+                'strings': strings,
+                'contact_email': settings.CONTACT_RECIPIENT,
+            }, status=429)
+
         form = ContactForm(request.POST)
         if form.is_valid():
             contact = form.save()
@@ -183,7 +214,7 @@ def contact_view(request):
                 messages.warning(
                     request,
                     strings['saved_no_email'].format(
-                        email=settings.CONTACT_RECIPIENT or '—'
+                        email=settings.CONTACT_RECIPIENT or '-'
                     ),
                 )
             return redirect(reverse('website:index') + '#contact')
@@ -204,6 +235,9 @@ def newsletter_view(request):
         if form.is_valid():
             form.save()
             messages.success(request, 'You have been subscribed successfully.')
+        else:
+            # یا ایمیل تکراری بوده یا نامعتبر
+            messages.error(request, 'Subscription failed: ' + ' '.join(form.errors.get('email', [])))
     return redirect('website:index')
 
 
@@ -216,6 +250,7 @@ def download_cv(request):
         messages.error(request, 'Profile not found.')
         return redirect('website:index')
 
+    # فایل PDF را مستقیم روی response می‌سازیم، لازم نیست روی دیسک ذخیره شود
     filename = f"{profile.name}_CV{'_FA' if is_fa else '_EN'}.pdf"
     response = HttpResponse(content_type='application/pdf')
     response['Content-Disposition'] = f'attachment; filename="{filename}"'
@@ -226,12 +261,14 @@ def download_cv(request):
         topMargin=1.5*cm, bottomMargin=1.5*cm
     )
 
+    # فونت فارسی با bidi/arabic-reshaper آماده شده، انگلیسی فونت خود reportlab
     font_normal = 'Vazir' if is_fa else 'Helvetica'
     font_bold = 'Vazir-Bold' if is_fa else 'Helvetica-Bold'
     align = TA_RIGHT if is_fa else TA_LEFT
 
     styles = getSampleStyleSheet()
 
+    # استایل‌ها را یک‌جا می‌سازم تا پایین‌تر فقط استفاده شوند
     name_style = ParagraphStyle(
         'NameStyle', fontName=font_bold, fontSize=22,
         textColor=COLOR_PRIMARY, spaceAfter=2*mm, alignment=align, leading=28
@@ -361,7 +398,7 @@ def download_cv(request):
                 else:
                     s_name = skill.name
                     s_desc = skill.description
-                bullet = "• " if not is_fa else "• "
+                bullet = '• '
                 elements.append(Paragraph(f"{bullet}{s_name}: {s_desc}", skill_desc_style))
             elements.append(Spacer(1, 1*mm))
 

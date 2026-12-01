@@ -1,5 +1,8 @@
 from django.db import models
 
+# فیلدهای _fa اختیاری هستند؛ اگر خالی بمانند نسخه انگلیسی نمایش داده می‌شود.
+# فیلد order هم ترتیب نمایش را تعیین می‌کند (عدد کمتر = بالاتر).
+
 
 class Profile(models.Model):
     name = models.CharField(max_length=255)

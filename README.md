@@ -1,31 +1,19 @@
 # Amir Parsa Fatholahi - CV Website
 
-[![Live on GitHub Pages](https://img.shields.io/badge/live-parsaprf.github.io-36BCF7?style=flat-square&logo=githubpages&logoColor=white)](https://parsaprf.github.io/)
-[![Persian version](https://img.shields.io/badge/فارسی-parsaprf.github.io%2Ffa%2F-8A2BE2?style=flat-square)](https://parsaprf.github.io/fa/)
+Live site: <https://parsaprf.github.io/>
+نسخه فارسی: <https://parsaprf.github.io/fa/>
 
-**Live site:** <https://parsaprf.github.io/> (Persian: <https://parsaprf.github.io/fa/>) — a static export of this Django app published from [ParsaPRF/ParsaPRF.github.io](https://github.com/ParsaPRF/ParsaPRF.github.io).
+This is my CV website. It's a Django 5.2 app: profile, skills, education, work experience,
+projects, programming languages and language certificates all come from the database and are
+edited from the Django admin, which uses Summernote for rich text. The frontend is plain
+HTML/CSS/JS with Bootstrap, the database is SQLite, the PDF download is made with ReportLab
+and Pillow, and the page also has dark mode (the choice is saved), a responsive layout, a
+smooth scroll nav, SEO meta tags (Open Graph and Twitter Card) and Google Analytics.
 
-A professional resume/CV website built with Django 5.2, featuring a modern design with dark mode support.
+The published GitHub Pages site is a static export of this same Django app, published from
+[ParsaPRF/ParsaPRF.github.io](https://github.com/ParsaPRF/ParsaPRF.github.io).
 
-## Features
-
-- **Database-Driven Content**: All content managed through Django admin panel
-- **Dark Mode**: Toggle between light and dark themes with persistent preference
-- **PDF Download**: Export resume as PDF document
-- **Responsive Design**: Optimized for mobile, tablet, and desktop
-- **SEO Optimized**: Meta tags, Open Graph, and Twitter Card support
-- **Google Analytics**: Track visitor statistics
-- **Smooth Scroll**: Enhanced navigation experience
-- **Summernote Editor**: Rich text editing in admin panel
-
-## Tech Stack
-
-- **Backend**: Python, Django 5.2
-- **Frontend**: HTML5, CSS3, JavaScript, Bootstrap
-- **Database**: SQLite
-- **Libraries**: Summernote, ReportLab, Pillow
-
-## Installation
+## Running it locally
 
 ```bash
 # Clone the repository
@@ -53,90 +41,96 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-## Admin Panel
+من خودم روی ویندوز با همین venv اجراش میکنم؛ اگه لینوکس یا مک داری فقط خط source رو از کامنت در بیار.
 
-Access the admin panel at `/admin` to manage:
-- Profile information
-- Skills and categories
-- Education history
-- Work experience
-- Projects with images
-- Programming languages
-- Language certificates
-- Contact messages
+## Admin panel
 
-## Contact form email (SMTP)
+Go to `/admin` and log in with the superuser you just created. There you can manage the
+profile info, skills and categories, education history, work experience, projects with
+images, programming languages, language certificates and the contact messages.
 
-The contact form (`/contact/`) stores every submission in the `Contact` table
-**and** emails it to `CONTACT_RECIPIENT`. Credentials are read from environment
-variables or from a local `.env` file; without them the app falls back to
-Django's console backend (messages are printed in the terminal instead of sent).
+## Contact form email
 
-1. Copy the template and fill in the credentials:
+The form at `/contact/` stores every submission in the `Contact` table and also emails it to
+`CONTACT_RECIPIENT`. Credentials are read from environment variables or from a local `.env`
+file; without them the app falls back to Django's console backend, which prints the message
+in the terminal instead of sending it.
 
-   ```bash
-   cp .env.example .env
-   ```
+Copy the example file and fill in your credentials:
 
-   `.env` is git-ignored — never commit it.
+```bash
+cp .env.example .env
+```
 
-2. Gmail requires an **App Password** (16 characters), not the account password:
+`.env` is git-ignored, so don't commit it.
 
-   - Google Account → Security → turn on **2-Step Verification**
-   - Then: Security → **App passwords** → app "Mail", device "Other" → copy the
-     16-character password into `EMAIL_HOST_PASSWORD`
-   - `EMAIL_HOST_USER` and `CONTACT_RECIPIENT` are the Gmail address itself
-     (`parsatf98@gmail.com`)
+Gmail needs an app password (16 characters), not the account password. In your Google
+Account turn on 2-Step Verification, then go to Security > App passwords, pick app "Mail" and
+device "Other", and put the 16 characters in `EMAIL_HOST_PASSWORD`. Both `EMAIL_HOST_USER`
+and `CONTACT_RECIPIENT` are the Gmail address itself (`parsatf98@gmail.com`).
 
-   Any other provider works too: adjust `EMAIL_HOST`, `EMAIL_PORT`,
-   `EMAIL_USE_TLS` / `EMAIL_USE_SSL` (e.g. Yahoo: `smtp.mail.yahoo.com:465`,
-   `EMAIL_USE_SSL=True`).
+Any other provider works too: adjust `EMAIL_HOST`, `EMAIL_PORT` and
+`EMAIL_USE_TLS` / `EMAIL_USE_SSL` (for example Yahoo: `smtp.mail.yahoo.com:465` with
+`EMAIL_USE_SSL=True`).
 
-3. Verify the SMTP path without using the form:
+You can test the SMTP path without using the form:
 
-   ```bash
-   python manage.py send_test_email
-   ```
+```bash
+python manage.py send_test_email
+```
 
-   It prints the transport/backend/host/recipient and sends a test message.
+It prints the transport/backend/host/recipient and sends a test message.
 
-### If outbound SMTP is blocked (Resend HTTPS API)
+### If outbound SMTP is blocked (Resend)
 
 Many Iranian ISPs (and some corporate networks) reset the TLS handshake to
-`smtp.gmail.com:587`, so Gmail SMTP cannot be used from that machine even with a
-valid app password. HTTPS still works, so the project also ships a Resend
-backend selected automatically when `RESEND_API_KEY` is set:
+`smtp.gmail.com:587`, so Gmail SMTP can't be used from that machine even with a valid app
+password. HTTPS still works, so the project also ships a Resend backend, selected
+automatically when `RESEND_API_KEY` is set.
 
-1. Sign up at <https://resend.com> (free tier: 100 e-mails/day) and verify the
-   destination mailbox.
-2. Create an API key with **Sending access** and put it in `.env`:
+Sign up at <https://resend.com> (free tier: 100 e-mails/day) and verify the destination
+mailbox. Then create an API key with sending access and put it in `.env`:
 
-   ```bash
-   RESEND_API_KEY=re_xxxxxxxx_xxxxxxxxxxxxxxxx
-   RESEND_FROM=CV Contact <onboarding@resend.dev>
-   ```
+```bash
+RESEND_API_KEY=re_xxxxxxxx_xxxxxxxxxxxxxxxx
+RESEND_FROM=CV Contact <onboarding@resend.dev>
+```
 
-   Without a verified custom domain, Resend only allows `onboarding@resend.dev`
-   as the sender and your own verified address as the recipient — enough for a
-   personal contact form.
+Without a verified custom domain, Resend only allows `onboarding@resend.dev` as the sender
+and your own verified address as the recipient, which is enough for a personal contact form.
 
-3. `python manage.py send_test_email` — the transport line should read
-   `transport: resend`.
+Run `python manage.py send_test_email` and the transport line should read
+`transport: resend`.
 
-`EMAIL_TRANSPORT` can force one of `resend`, `smtp`, `console` explicitly.
+`EMAIL_TRANSPORT` can force one of `resend`, `smtp` or `console`.
 
-4. Submit the form from `/` or `/contact/`: the message is saved in the admin
-   panel (Contact messages) and a copy is emailed with `Reply-To` set to the
-   visitor's address, so you can reply directly.
+Submit the form from `/` or `/contact/`: the message is saved in the admin panel (Contact
+messages) and a copy is emailed with `Reply-To` set to the visitor's address, so you can
+reply directly.
 
-When deployed (e.g. Render), set the same variables in the platform's
+When deployed (for example on Render), set the same variables in the platform's
 environment/dashboard instead of shipping a `.env` file.
 
-> The **published GitHub Pages site is static**: it has no server, so the
-> exported form uses a `mailto:` handler that opens the visitor's mail client.
-> Only a running Django instance (local or hosted) can send the mail itself.
+### نکات امنیتی روی سرور
 
-## Project Structure
+- `DJANGO_DEBUG=False` را فراموش نکن. اگر `DJANGO_SECRET_KEY` ست نشده باشد و DEBUG هم خاموش
+  باشد، برنامه بالا نمی‌آید (عمداً، که با کلید ناامن بالا نیاید).
+- `DJANGO_ALLOWED_HOSTS` را با کاما پر کن. روی Render لازم نیست، چون
+  `RENDER_EXTERNAL_HOSTNAME` را خودش ست می‌کند.
+- اگر دامنهٔ https جدا داری و خطای CSRF گرفتی، `DJANGO_CSRF_TRUSTED_ORIGINS` را ست کن.
+- `db.sqlite3` داخل گیت است چون محتوای رزومه از آن ساخته می‌شود، ولی پیام‌های فرم تماس و
+  ایمیل‌های خبرنامه هم همان‌جا ذخیره می‌شوند. قبل از کامیت کردن:
+
+```bash
+python manage.py purge_submissions --yes
+```
+
+The published GitHub Pages site is static, so there is no server there and the exported form
+uses a `mailto:` handler that opens the visitor's mail client. Only a running Django instance
+(local or hosted) can send the mail itself. برای آپدیت سایت هم خروجی استاتیک رو توی ریپوی
+ParsaPRF.github.io میذارم و پوش میکنم، بقیهاش کار خود GitHub Pages است.
+
+## Project structure
 
 ```
 my_cv/

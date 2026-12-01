@@ -1,9 +1,5 @@
 def localize_obj(obj, lang, fields):
-    """
-    Return a dict with localized field values.
-    If lang=='fa' and field_fa exists and is not empty, use it.
-    Otherwise use the original field.
-    """
+    # اگه فیلد فارسی خالی بود برمیگردیم سراغ فیلد اصلی
     result = {}
     for field in fields:
         if lang == 'fa':

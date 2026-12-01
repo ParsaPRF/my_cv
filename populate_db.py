@@ -11,7 +11,7 @@ from website.models import (
     ProjectCategory, Project, ProgrammingLanguage, LanguageCertificate
 )
 
-# Clear existing data
+# پاک کردن دیتای قبلی، دوباره از صفر میسازیم
 Profile.objects.all().delete()
 SkillCategory.objects.all().delete()
 Skill.objects.all().delete()
@@ -22,7 +22,7 @@ Project.objects.all().delete()
 ProgrammingLanguage.objects.all().delete()
 LanguageCertificate.objects.all().delete()
 
-# Profile
+# پروفایل اصلی
 profile = Profile.objects.create(
     name='Amir Parsa Fatholahi',
     title='Web Designer & Developer',
@@ -63,7 +63,7 @@ Education.objects.create(
     period='2021 - Present',
     description='Currently pursuing with over 3 years of studies in Computer Science. Completed courses in Algorithms, Data Structures, Programming, Databases, and Software Engineering.',
     description_fa='در حال حاضر بیش از ۳ سال تحصیل در رشته علوم کامپیوتر. دروس الگوریتم‌ها، ساختمان داده، برنامه‌نویسی، پایگاه داده و مهندسی نرم‌افزار را گذرانده‌ام.',
-    order=1
+    order=1,
 )
 
 # Experience
@@ -73,7 +73,7 @@ Experience.objects.create(
     period='2023 - Present',
     description='Designed and developed various web applications with Django, built REST APIs and implemented authentication systems.',
     description_fa='طراحی و توسعه وب‌اپلیکیشن‌های مختلف با Django، ساخت REST API و پیاده‌سازی سیستم‌های احراز هویت.',
-    order=1
+    order=1,
 )
 Experience.objects.create(
     title='Video Editor',
@@ -81,7 +81,7 @@ Experience.objects.create(
     period='2022 - Present',
     description='Editing, color grading, and producing video content using After Effects and Premiere Pro.',
     description_fa='ویرایش، تصحیح رنگ و تولید محتوای ویدیویی با استفاده از After Effects و Premiere Pro.',
-    order=2
+    order=2,
 )
 
 # Project Categories
@@ -99,7 +99,7 @@ Project.objects.create(
     description_fa='یک اپلیکیشن کامل پایتون که اطلاعات آب و هوا را برای شهرهای سراسر جهان دریافت و نمایش می‌دهد.',
     github_url='https://github.com/ParsaPRF/Python-GUI-Weather-Application',
     image='projects/weather.jpg',
-    order=1
+    order=1,
 )
 Project.objects.create(
     title='Python Calculator',
@@ -110,7 +110,7 @@ Project.objects.create(
     description_fa='ماشین حسابی ساخته شده در پایتون بدون استفاده از تابع eval، با پیاده‌سازی تحلیل عبارات از صفر.',
     github_url='https://github.com/ParsaPRF/This-is-a-calculator-built-in-Python-without-using-the-eval-function',
     image='projects/calculator.jpg',
-    order=2
+    order=2,
 )
 Project.objects.create(
     title='Profile Website',
@@ -121,7 +121,7 @@ Project.objects.create(
     description_fa='README پروفایل گیت‌هاب با اطلاعات شخصی و نمایش پروژه‌ها.',
     github_url='https://github.com/ParsaPRF/ParsaPRF',
     image='projects/profile.jpg',
-    order=3
+    order=3,
 )
 Project.objects.create(
     title='CV Website',
@@ -131,7 +131,7 @@ Project.objects.create(
     description='Professional resume website built with Django framework.',
     description_fa='وب‌سایت رزومه حرفه‌ای ساخته شده با فریم‌ورک Django.',
     image='projects/cv.jpg',
-    order=4
+    order=4,
 )
 Project.objects.create(
     title='OpenFrontIO',
@@ -142,7 +142,7 @@ Project.objects.create(
     description_fa='بازی استراتژیک آنلاین مرورگری فورک شده از openfrontio.',
     github_url='https://github.com/ParsaPRF/OpenFrontIO',
     image='projects/game.jpg',
-    order=5
+    order=5,
 )
 Project.objects.create(
     title='Travelo',
@@ -153,7 +153,7 @@ Project.objects.create(
     description_fa='وبلاگ سفر ساخته شده با Django - بر اساس قالب Colorlib Travelo با احراز هویت، پست‌های وبلاگ و نظرات.',
     github_url='https://github.com/ParsaPRF/travelo',
     image='projects/travel.jpg',
-    order=6
+    order=6,
 )
 Project.objects.create(
     title='E-commerce Backend',
@@ -163,7 +163,7 @@ Project.objects.create(
     description='Full-featured e-commerce backend with REST API, authentication, and product management.',
     description_fa='بک‌اند کامل فروشگاه آنلاین با REST API، احراز هویت و مدیریت محصولات.',
     image='projects/ecommerce.jpg',
-    order=7
+    order=7,
 )
 
 # Programming Languages
@@ -174,6 +174,7 @@ ProgrammingLanguage.objects.create(name='SQL', name_fa='SQL', technologies='Post
 ProgrammingLanguage.objects.create(name='Bash', name_fa='Bash', technologies='Shell Scripting, Linux Commands', technologies_fa='اسکریپت‌نویسی Shell, دستورات Linux', percentage=65, order=5)
 ProgrammingLanguage.objects.create(name='Git', name_fa='Git', technologies='Version Control, GitHub, GitLab', technologies_fa='کنترل نسخه, GitHub, GitLab', percentage=80, order=6)
 
+# TODO: این دیتاها بعدا باید بره توی fixture، الان hardcode شده
 # Language Certificates
 LanguageCertificate.objects.create(
     title='C1 English Certificate',
@@ -181,7 +182,7 @@ LanguageCertificate.objects.create(
     institution='Kanoon Zaban Language Institute',
     institution_fa='آموزشگاه زبان کانون',
     level='C1 (Upper-Intermediate)',
-    level_fa='C1 (فوق پیشرفته)'
+    level_fa='C1 (فوق پیشرفته)',
 )
 
 print("Database populated successfully!")

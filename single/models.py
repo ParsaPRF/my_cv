@@ -1,6 +1,7 @@
-# models.py
 from django.db import models
 
+
+# old model, the app is not installed anymore
 class Profile(models.Model):
     full_name = models.CharField(max_length=100, verbose_name="نام و نام خانوادگی")
     job_title = models.CharField(max_length=100, verbose_name="عنوان شغلی")

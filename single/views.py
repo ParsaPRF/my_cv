@@ -1,17 +1,17 @@
 from django.shortcuts import render
+from django.shortcuts import render
+from .models import Profile
+
+# TODO: این اپ قدیمی است، استفاده نمیشود
+# home() is not in urls either, resume_view is the only thing wired up
 
 
 def home(request):
     return render(request, "single/home.html")
 
-# views.py
-from django.shortcuts import render
-from .models import Profile
-
-from django.shortcuts import render
 
 def resume_view(request):
-    # Defining profile information directly in python code without database
+    # profile data is hardcoded here for now, no db
     profile = {
         'full_name': 'امیر پارسا فتح الهی',
         'job_title': 'توسعه‌دهنده وب',
@@ -24,10 +24,6 @@ def resume_view(request):
         'twitter': 'https://twitter.com',
         'instagram': 'https://instagram.com',
     }
-    
-    context = {
-        'profile': profile
-    }
+
+    context = {'profile': profile}
     return render(request, 'single/home.html', context)
-
-

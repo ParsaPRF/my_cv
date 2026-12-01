@@ -1,10 +1,8 @@
 from django.contrib import admin
 from django_summernote.admin import SummernoteModelAdmin
-from .models import (
-    Profile, SkillCategory, Skill, Education, Experience,
-    ProjectCategory, Project, ProgrammingLanguage,
-    LanguageCertificate, Contact, Newsletter
-)
+from .models import (Profile, SkillCategory, Skill, Education, Experience,
+                     ProjectCategory, Project, ProgrammingLanguage,
+                     LanguageCertificate, Contact, Newsletter)
 
 
 @admin.register(Profile)
@@ -15,15 +13,9 @@ class ProfileAdmin(SummernoteModelAdmin):
         ('Personal Info', {
             'fields': ('name', 'name_fa', 'title', 'title_fa', 'bio', 'bio_fa', 'age', 'location', 'location_fa', 'photo')
         }),
-        ('Contact Info', {
-            'fields': ('email', 'phone')
-        }),
-        ('Social Links', {
-            'fields': ('linkedin', 'github', 'instagram')
-        }),
-        ('Files', {
-            'fields': ('cv_file',)
-        }),
+        ('Contact Info', {'fields': ('email', 'phone')}),
+        ('Social Links', {'fields': ('linkedin', 'github', 'instagram')}),
+        ('Files', {'fields': ('cv_file',)}),
     )
 
 
@@ -73,15 +65,9 @@ class ProjectAdmin(SummernoteModelAdmin):
         ('Project Info', {
             'fields': ('title', 'title_fa', 'category', 'technologies', 'description', 'description_fa')
         }),
-        ('Media', {
-            'fields': ('image',)
-        }),
-        ('Links', {
-            'fields': ('github_url', 'demo_url', 'live_url')
-        }),
-        ('Ordering', {
-            'fields': ('order',)
-        }),
+        ('Media', {'fields': ('image',)}),
+        ('Links', {'fields': ('github_url', 'demo_url', 'live_url')}),
+        ('Ordering', {'fields': ('order',)}),
     )
 
 
@@ -94,8 +80,7 @@ class ProgrammingLanguageAdmin(admin.ModelAdmin):
 @admin.register(LanguageCertificate)
 class LanguageCertificateAdmin(admin.ModelAdmin):
     list_display = ('title', 'title_fa', 'institution', 'level', 'logo')
-    fields = ('title', 'title_fa', 'institution', 'institution_fa',
-              'level', 'level_fa', 'logo')
+    fields = ('title', 'title_fa', 'institution', 'institution_fa', 'level', 'level_fa', 'logo')
 
 
 @admin.register(Contact)

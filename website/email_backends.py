@@ -1,10 +1,3 @@
-"""HTTPS e-mail transports.
-
-Some networks (Gmail SMTP is a common example) block outbound mail ports while
-plain HTTPS still works. ``ResendEmailBackend`` plugs Resend's HTTPS API into
-Django's normal e-mail API, so ``EmailMessage(...).send()`` keeps working — the
-contact form does not need to know which transport is in use.
-"""
 import json
 import urllib.error
 import urllib.request
@@ -14,8 +7,7 @@ from django.core.mail.backends.base import BaseEmailBackend
 
 
 class ResendEmailBackend(BaseEmailBackend):
-    """Send mail through https://resend.com (``POST /emails``)."""
-
+    # resend HTTP API
     endpoint = 'https://api.resend.com/emails'
 
     def send_messages(self, email_messages):
@@ -54,8 +46,7 @@ class ResendEmailBackend(BaseEmailBackend):
             headers={
                 'Authorization': f'Bearer {settings.RESEND_API_KEY}',
                 'Content-Type': 'application/json',
-                # Cloudflare in front of api.resend.com rejects the default
-                # "Python-urllib/x.y" agent with HTTP 403 / error 1010.
+                # cloudflare blocks the default python user agent with a 403
                 'User-Agent': 'my-cv-contact-form/1.0 (+https://parsaprf.github.io)',
             },
         )

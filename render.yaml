@@ -13,17 +13,17 @@ services:
         generateValue: true
       - key: DJANGO_DEBUG
         value: "False"
-      # Contact form e-mail ------------------------------------------------
-      # Preferred: Resend HTTPS API (no SMTP ports involved).
-      # RESEND_API_KEY is a secret: set it in the Render dashboard.
+      # contact form email
+      # resend is preferred, it's https so no smtp ports
+      # RESEND_API_KEY is a secret, set it in the Render dashboard
       - key: RESEND_API_KEY
         sync: false
       - key: RESEND_FROM
         value: "CV Contact <onboarding@resend.dev>"
       - key: CONTACT_RECIPIENT
         value: parsatf98@gmail.com
-      # Alternative: SMTP (Gmail app password). Set both secrets in the
-      # dashboard and remove RESEND_API_KEY if you prefer this transport.
+      # or use smtp with a gmail app password: set both secrets in the
+      # dashboard and drop RESEND_API_KEY if you go this way
       - key: EMAIL_HOST
         value: smtp.gmail.com
       - key: EMAIL_PORT
