@@ -304,6 +304,31 @@
     overflow: hidden;
     z-index: 0;
   }
+
+  /* ══ TEMPORARY HERO TEXTURE — START ═══════════════════════════════════
+     الان پس‌زمینه‌ی هیرو یک تکسچر انتزاعی نرم است (static/img/hero-texture.jpg).
+     مارک‌آپ ۱۲ عدد .particle در تمپلیت دست‌نخورده باقی مانده و استایل اصلی‌شان
+     پایین‌تر کامل است؛ اینجا فقط موقتاً خاموش شده‌اند.
+     برای برگشتن به حالت اول (ذرات متحرک): کل بلوک بین START و END را پاک
+     کنید (یا کامنت کنید). هیچ تغییر دیگری لازم نیست. */
+  .hero-particles {
+    background-image: url("../img/hero-texture.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.6;
+    mix-blend-mode: multiply;
+  }
+  body.dark-mode .hero-particles {
+    opacity: 0.16;
+    mix-blend-mode: screen;
+  }
+  .hero-particles .particle {
+    display: none; /* ذرات تا وقتی تکسچر پس‌زمینه است خاموش‌اند */
+    animation: none;
+  }
+  /* ══ TEMPORARY HERO TEXTURE — END ════════════════════════════════════ */
+
   .particle {
     position: absolute;
     width: 4px;
